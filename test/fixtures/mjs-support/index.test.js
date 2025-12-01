@@ -1,13 +1,13 @@
 'use strict';
 
-const testSetup = require('../__shared__/test-setup');
+import { scripts } from '../__shared__/test-setup';
 
-const puppeteer = require('puppeteer');
+import { launch } from 'puppeteer';
 
 test('can use mjs library in development', async () => {
-  const { port, done } = await testSetup.scripts.start();
+  const { port, done } = await scripts.start();
 
-  const browser = await puppeteer.launch({ headless: true });
+  const browser = await launch({ headless: true });
   try {
     const page = await browser.newPage();
     await page.goto(`http://localhost:${port}/`);
@@ -23,10 +23,10 @@ test('can use mjs library in development', async () => {
   }
 });
 test('can use mjs library in production', async () => {
-  await testSetup.scripts.build();
-  const { port, done } = await testSetup.scripts.serve();
+  await scripts.build();
+  const { port, done } = await scripts.serve();
 
-  const browser = await puppeteer.launch({ headless: true });
+  const browser = await launch({ headless: true });
   try {
     const page = await browser.newPage();
     await page.goto(`http://localhost:${port}/`);
