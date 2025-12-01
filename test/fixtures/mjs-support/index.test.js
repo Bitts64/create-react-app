@@ -2,12 +2,12 @@
 
 import { scripts } from '../__shared__/test-setup';
 
-import { launch } from 'puppeteer';
+import puppeteer from 'puppeteer';
 
 test('can use mjs library in development', async () => {
   const { port, done } = await scripts.start();
 
-  const browser = await launch({ headless: true });
+  const browser = await puppeteer.launch({ headless: true });
   try {
     const page = await browser.newPage();
     await page.goto(`http://localhost:${port}/`);
@@ -26,7 +26,7 @@ test('can use mjs library in production', async () => {
   await scripts.build();
   const { port, done } = await scripts.serve();
 
-  const browser = await launch({ headless: true });
+  const browser = await puppeteer.launch({ headless: true });
   try {
     const page = await browser.newPage();
     await page.goto(`http://localhost:${port}/`);
